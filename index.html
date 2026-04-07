@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bannister Plumbing & Air - East Texas's Most Trusted Plumber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1a1a2e;
+  line-height: 1.6;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ========== VARIABLES ========== */
+:root {
+  --red: #8B1A1A;
+  --red-bright: #C0392B;
+  --red-hover: #A93226;
+  --navy: #1a1a2e;
+  --navy-light: #16213e;
+  --cream: #FAF8F5;
+  --gold: #D4A537;
+  --green: #27AE60;
+  --gray-100: #f7f7f8;
+  --gray-200: #e8e8ec;
+  --gray-400: #9ca3af;
+  --gray-600: #6b7280;
+  --gray-800: #374151;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+  --shadow-xl: 0 20px 50px rgba(0,0,0,0.15);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --max-width: 1200px;
+}
+
+/* ========== UTILITY ========== */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+.section-pad { padding: 80px 0; }
+.section-pad-sm { padding: 50px 0; }
+.text-center { text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px 32px; border-radius: 50px; font-weight: 700; font-size: 16px;
+  transition: all 0.25s ease; cursor: pointer; border: 2px solid transparent;
+  letter-spacing: 0.02em;
+}
+.btn-primary {
+  background: var(--red-bright); color: #fff; border-color: var(--red-bright);
+}
+.btn-primary:hover { background: var(--red-hover); border-color: var(--red-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-outline {
+  background: transparent; color: #fff; border-color: #fff;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+.btn-outline-dark {
+  background: transparent; color: var(--navy); border-color: var(--navy);
+}
+.btn-outline-dark:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+.btn-sm { padding: 12px 24px; font-size: 14px; }
+.btn-lg { padding: 18px 40px; font-size: 18px; }
+
+/* ========== STICKY HEADER ========== */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gray-200);
+  transition: box-shadow 0.3s;
+}
+.header.scrolled { box-shadow: var(--shadow-md); }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: var(--max-width); margin: 0 auto; padding: 12px 24px;
+}
+.header-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.header-logo-icon {
+  width: 44px; height: 44px; background: var(--red); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  font-weight: 900; font-size: 18px;
+}
+.header-logo-text { font-weight: 800; font-size: 18px; color: var(--navy); line-height: 1.2; }
+.header-logo-text span { display: block; font-size: 11px; font-weight: 500; color: var(--gray-600); letter-spacing: 0.05em; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.header-phone {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 16px; color: var(--navy);
+}
+.header-phone svg { color: var(--red-bright); }
+.header-badge {
+  background: var(--green); color: #fff; font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px; letter-spacing: 0.03em;
+}
+.header .btn { padding: 10px 24px; font-size: 14px; }
+
+@media (max-width: 768px) {
+  .header-phone-text { display: none; }
+  .header .btn span.hide-mobile { display: none; }
+}
+
+/* ========== HERO ========== */
+.hero {
+  position: relative; min-height: 600px; display: flex; align-items: center;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1e3a5f 100%);
+  overflow: hidden; margin-top: 70px;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600"><defs><radialGradient id="g" cx="70%" cy="40%" r="60%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.04"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><rect fill="url(%23g)" width="1440" height="600"/></svg>') center/cover;
+}
+.hero-content {
+  position: relative; z-index: 2; max-width: var(--max-width);
+  margin: 0 auto; padding: 60px 24px; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-text { color: #fff; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 600;
+  margin-bottom: 20px; color: rgba(255,255,255,0.9);
+}
+.hero-eyebrow .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.hero h1 {
+  font-size: clamp(36px, 5vw, 52px); font-weight: 900; line-height: 1.1;
+  margin-bottom: 16px; letter-spacing: -0.02em;
+}
+.hero h1 .highlight { color: var(--gold); }
+.hero-sub {
+  font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.8);
+  margin-bottom: 32px; max-width: 480px;
+}
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
+.hero-stats {
+  display: flex; gap: 32px; flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex; flex-direction: column;
+}
+.hero-stat-number { font-size: 28px; font-weight: 900; color: #fff; }
+.hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 500; }
+
+.hero-image {
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.hero-image-card {
+  background: #fff; border-radius: var(--radius-lg); padding: 32px;
+  box-shadow: var(--shadow-xl); max-width: 400px; width: 100%;
+}
+.hero-form-title { font-weight: 800; font-size: 20px; margin-bottom: 4px; color: var(--navy); }
+.hero-form-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 20px; }
+.form-group { margin-bottom: 12px; }
+.form-input {
+  width: 100%; padding: 14px 16px; border: 1.5px solid var(--gray-200);
+  border-radius: 10px; font-size: 15px; font-family: inherit;
+  transition: border-color 0.2s; background: var(--gray-100);
+}
+.form-input:focus { outline: none; border-color: var(--red-bright); background: #fff; }
+.form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%236b7280'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.hero-form-btn {
+  width: 100%; padding: 16px; background: var(--red-bright); color: #fff;
+  border: none; border-radius: 10px; font-size: 16px; font-weight: 700;
+  cursor: pointer; transition: background 0.2s; font-family: inherit;
+}
+.hero-form-btn:hover { background: var(--red-hover); }
+.hero-form-trust {
+  display: flex; align-items: center; gap: 6px; justify-content: center;
+  margin-top: 12px; font-size: 12px; color: var(--gray-600);
+}
+
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-image-card { margin: 0 auto; }
+}
+
+/* ========== SOCIAL PROOF BAR ========== */
+.social-proof {
+  background: var(--cream); border-bottom: 1px solid var(--gray-200);
+}
+.social-proof-inner {
+  max-width: var(--max-width); margin: 0 auto; padding: 28px 24px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap;
+}
+.proof-item {
+  display: flex; align-items: center; gap: 12px;
+}
+.proof-icon {
+  width: 48px; height: 48px; border-radius: 10px; display: flex;
+  align-items: center; justify-content: center; font-size: 20px;
+  flex-shrink: 0;
+}
+.proof-icon.google { background: #E8F5E9; }
+.proof-icon.bbb { background: #E3F2FD; }
+.proof-icon.licensed { background: #FFF3E0; }
+.proof-icon.guarantee { background: #FCE4EC; }
+.proof-text { font-size: 13px; line-height: 1.4; }
+.proof-text strong { display: block; font-weight: 700; font-size: 14px; color: var(--navy); }
+.proof-text span { color: var(--gray-600); }
+.proof-stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; }
+.proof-divider { width: 1px; height: 36px; background: var(--gray-200); }
+
+@media (max-width: 768px) {
+  .social-proof-inner { gap: 20px; }
+  .proof-divider { display: none; }
+  .proof-item { flex: 1 1 45%; }
+}
+
+/* ========== REVIEWS SECTION ========== */
+.reviews-section { background: #fff; }
+.section-header { margin-bottom: 48px; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--red-bright);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;
+}
+.section-eyebrow::before {
+  content: ''; width: 24px; height: 2px; background: var(--red-bright);
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 40px); font-weight: 900; line-height: 1.15;
+  color: var(--navy); letter-spacing: -0.02em;
+}
+.section-subtitle {
+  font-size: 17px; color: var(--gray-600); margin-top: 12px;
+  max-width: 600px;
+}
+.section-subtitle.centered { margin-left: auto; margin-right: auto; }
+
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.review-card {
+  background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+  padding: 28px; transition: all 0.3s ease; position: relative;
+}
+.review-card:hover { border-color: var(--gold); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.review-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 16px; }
+.review-text {
+  font-size: 15px; line-height: 1.7; color: var(--gray-800); margin-bottom: 20px;
+  font-style: italic;
+}
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; color: var(--red);
+}
+.review-name { font-weight: 700; font-size: 14px; color: var(--navy); }
+.review-source { font-size: 12px; color: var(--gray-400); }
+.review-google-icon { font-size: 14px; }
+
+.reviews-summary {
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--gray-200);
+}
+.reviews-overall-stars { font-size: 28px; color: var(--gold); letter-spacing: 3px; }
+.reviews-overall-text { font-size: 15px; color: var(--gray-600); }
+.reviews-overall-text strong { color: var(--navy); font-size: 20px; }
+
+@media (max-width: 768px) {
+  .reviews-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== WHY BANNISTER ========== */
+.why-section { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+.why-section::before {
+  content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(192,57,43,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  position: relative; z-index: 1;
+}
+.why-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg); padding: 32px;
+  transition: all 0.3s ease;
+}
+.why-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+.why-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 18px;
+  background: rgba(212,165,55,0.15);
+}
+.why-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.why-card p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.7); }
+
+.why-cta {
+  text-align: center; margin-top: 48px; position: relative; z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .why-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== SERVICES ========== */
+.services-section { background: var(--cream); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.service-card {
+  background: #fff; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--gray-200); transition: all 0.3s ease;
+}
+.service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-6px); border-color: transparent; }
+.service-img {
+  height: 180px; background-size: cover; background-position: center;
+  position: relative;
+}
+.service-img::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.3));
+}
+.service-body { padding: 24px; }
+.service-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--navy); }
+.service-body p { font-size: 14px; color: var(--gray-600); line-height: 1.6; margin-bottom: 16px; }
+.service-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 700; color: var(--red-bright);
+  transition: gap 0.2s;
+}
+.service-link:hover { gap: 10px; }
+
+.services-callout {
+  margin-top: 48px; background: #fff; border: 2px dashed var(--gray-200);
+  border-radius: var(--radius-lg); padding: 32px; text-align: center;
+}
+.services-callout p {
+  font-size: 18px; color: var(--gray-800);
+}
+.services-callout strong { color: var(--navy); }
+
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== OFFERS ========== */
+.offers-section { background: #fff; }
+.offers-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.offer-card {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-bright) 100%);
+  border-radius: var(--radius-lg); padding: 32px; color: #fff;
+  position: relative; overflow: hidden; transition: transform 0.3s;
+}
+.offer-card:hover { transform: translateY(-4px); }
+.offer-card::before {
+  content: ''; position: absolute; top: -30px; right: -30px;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.offer-amount { font-size: 42px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.offer-label { font-size: 15px; font-weight: 600; margin-bottom: 8px; opacity: 0.9; }
+.offer-desc { font-size: 13px; opacity: 0.75; margin-bottom: 16px; line-height: 1.5; }
+.offer-btn {
+  display: inline-flex; padding: 10px 20px; background: #fff; color: var(--red);
+  border-radius: 50px; font-weight: 700; font-size: 13px; transition: all 0.2s;
+}
+.offer-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+@media (max-width: 768px) {
+  .offers-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== ABOUT / FAMILY ========== */
+.about-section { background: var(--cream); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.about-image {
+  background: var(--gray-200); border-radius: var(--radius-lg); height: 420px;
+  display: flex; align-items: center; justify-content: center; position: relative;
+  overflow: hidden;
+}
+.about-image-placeholder {
+  font-size: 80px; opacity: 0.3;
+}
+.about-badge {
+  position: absolute; bottom: 20px; left: 20px;
+  background: var(--red-bright); color: #fff; padding: 12px 20px;
+  border-radius: 10px; font-weight: 700; font-size: 14px;
+}
+.about-text h2 {
+  font-size: clamp(28px, 3.5vw, 36px); font-weight: 900; color: var(--navy);
+  line-height: 1.15; margin-bottom: 20px;
+}
+.about-text p {
+  font-size: 16px; line-height: 1.8; color: var(--gray-600); margin-bottom: 16px;
+}
+.about-highlights {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;
+}
+.about-highlight {
+  display: flex; align-items: center; gap: 10px; font-size: 14px;
+  font-weight: 600; color: var(--navy);
+}
+.about-highlight .check {
+  width: 24px; height: 24px; background: #E8F5E9; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--green); font-size: 14px; flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-image { height: 280px; }
+}
+
+/* ========== SERVICE AREA ========== */
+.area-section { background: #fff; }
+.area-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.area-map {
+  background: var(--gray-100); border-radius: var(--radius-lg); height: 380px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--gray-200); overflow: hidden;
+}
+.area-map-placeholder { font-size: 60px; opacity: 0.3; }
+.area-cities {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+}
+.area-city {
+  padding: 6px 14px; background: var(--cream); border-radius: 50px;
+  font-size: 13px; font-weight: 500; color: var(--gray-800);
+  border: 1px solid var(--gray-200);
+}
+
+@media (max-width: 768px) {
+  .area-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== FAQ ========== */
+.faq-section { background: var(--cream); }
+.faq-list { max-width: 780px; margin: 0 auto; }
+.faq-item {
+  background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius);
+  margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s;
+}
+.faq-item:hover { border-color: var(--gray-400); }
+.faq-question {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 24px; background: none; border: none; cursor: pointer;
+  font-family: inherit; font-size: 16px; font-weight: 600; color: var(--navy);
+  text-align: left; gap: 16px;
+}
+.faq-icon {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 18px; color: var(--gray-600); transition: all 0.3s;
+}
+.faq-item.active .faq-icon { background: var(--red-bright); color: #fff; transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+}
+.faq-answer-inner {
+  padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: var(--gray-600);
+  border-top: 1px solid var(--gray-200);
+  padding-top: 16px;
+}
+
+/* ========== FINAL CTA ========== */
+.final-cta {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #1e3a5f 100%);
+  color: #fff; text-align: center; position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(192,57,43,0.2) 0%, transparent 60%);
+}
+.final-cta-content { position: relative; z-index: 1; }
+.final-cta h2 {
+  font-size: clamp(32px, 5vw, 48px); font-weight: 900; margin-bottom: 16px;
+  line-height: 1.1;
+}
+.final-cta p {
+  font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 36px;
+  max-width: 500px; margin-left: auto; margin-right: auto;
+}
+.final-cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.final-cta-info {
+  display: flex; gap: 32px; justify-content: center; margin-top: 40px;
+  flex-wrap: wrap;
+}
+.final-cta-info-item {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  display: flex; align-items: center; gap: 8px;
+}
+.final-cta-info-item strong { color: #fff; }
+
+/* ========== FOOTER ========== */
+.footer {
+  background: #0d0d1a; color: rgba(255,255,255,0.6); padding: 60px 0 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand-text { font-size: 14px; line-height: 1.7; margin-top: 16px; max-width: 300px; }
+.footer h4 {
+  font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 16px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+.footer-links a:hover { color: #fff; }
+.footer-licenses {
+  margin-top: 16px; padding: 12px 16px; background: rgba(255,255,255,0.05);
+  border-radius: 8px; font-size: 12px;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; flex-wrap: wrap; gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== MOBILE STICKY CTA ========== */
+.mobile-cta {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+  background: #fff; border-top: 1px solid var(--gray-200);
+  padding: 12px 16px; box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+}
+.mobile-cta-inner { display: flex; gap: 10px; }
+.mobile-cta .btn { flex: 1; padding: 14px; font-size: 15px; border-radius: 10px; }
+.mobile-cta .btn-call { background: var(--navy); color: #fff; border-color: var(--navy); }
+.mobile-cta .btn-schedule { background: var(--red-bright); color: #fff; border-color: var(--red-bright); }
+
+@media (max-width: 768px) {
+  .mobile-cta { display: block; }
+  body { padding-bottom: 80px; }
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate { animation: fadeInUp 0.6s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- ==================== STICKY HEADER ==================== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="header-logo">
+      <div class="header-logo-icon">B</div>
+      <div class="header-logo-text">
+        Bannister Plumbing & Air
+        <span>Serving East Texas Since 2007</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <span class="header-badge">24/7 Emergency</span>
+      <a href="tel:9032845031" class="header-phone">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span class="header-phone-text">(903) 284-5031</span>
+      </a>
+      <a href="#schedule" class="btn btn-primary btn-sm">
+        <span class="hide-mobile">Schedule </span>Service
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Available Now - 24/7 Emergency Service
+      </div>
+      <h1>East Texas's <span class="highlight">Most Trusted</span> Plumber & HVAC Team</h1>
+      <p class="hero-sub">Family-owned since 2007. We show up on time, in clean uniforms, and fix it right the first time - or your money back.</p>
+      <div class="hero-ctas">
+        <a href="tel:9032845031" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call (903) 284-5031
+        </a>
+        <a href="#schedule" class="btn btn-outline btn-lg">Schedule Online</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number">19,900+</span>
+          <span class="hero-stat-label">5-Star Reviews</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">4,000+</span>
+          <span class="hero-stat-label">Projects Completed</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">10+</span>
+          <span class="hero-stat-label">Years Experience</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-card" id="schedule">
+        <div class="hero-form-title">Get a Free Estimate</div>
+        <div class="hero-form-sub">Same-day service available. We'll call you within 15 minutes.</div>
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <input type="tel" class="form-input" placeholder="Phone Number">
+        </div>
+        <div class="form-group">
+          <select class="form-input form-select">
+            <option value="" disabled selected>What do you need help with?</option>
+            <option>Plumbing Repair</option>
+            <option>Water Heater</option>
+            <option>Drain Cleaning</option>
+            <option>AC Repair / Install</option>
+            <option>Heating Repair / Install</option>
+            <option>Emergency Service</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea class="form-input" rows="2" placeholder="Briefly describe your issue (optional)" style="resize: vertical;"></textarea>
+        </div>
+        <button class="hero-form-btn">Schedule My Service</button>
+        <div class="hero-form-trust">
+          <svg width="14" height="14" fill="none" stroke="#27AE60" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% Satisfaction Guarantee &bull; No Hidden Fees
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SOCIAL PROOF BAR ==================== -->
+<section class="social-proof">
+  <div class="social-proof-inner">
+    <div class="proof-item">
+      <div class="proof-icon google">
+        <span>G</span>
+      </div>
+      <div class="proof-text">
+        <div class="proof-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <strong>4.9/5 on Google</strong>
+        <span>19,900+ verified reviews</span>
+      </div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-icon licensed">
+        <span>TX</span>
+      </div>
+      <div class="proof-text">
+        <strong>Licensed & Insured</strong>
+        <span>M-38207 &bull; TACLA23056C</span>
+      </div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-icon guarantee">
+        <span>&#10003;</span>
+      </div>
+      <div class="proof-text">
+        <strong>100% Money-Back</strong>
+        <span>Satisfaction Guarantee</span>
+      </div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <div class="proof-icon bbb">
+        <span>A+</span>
+      </div>
+      <div class="proof-text">
+        <strong>Background-Checked</strong>
+        <span>All technicians vetted</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REVIEWS ==================== -->
+<section class="reviews-section section-pad">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-eyebrow">Testimonials</div>
+      <h2 class="section-title">Don't Just Take Our Word For It</h2>
+      <p class="section-subtitle centered">Here's what East Texas homeowners are saying about Bannister Plumbing & Air.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"It's been a long time since I have dealt with a business as good and efficient as Bannister's Plumbing! Never have I seen a plumber dressed as well and so polite and professional. I will surely use Bannister again without hesitation!"</p>
+        <div class="review-author">
+          <div class="review-avatar">B</div>
+          <div>
+            <div class="review-name">Bill R.</div>
+            <div class="review-source"><span class="review-google-icon">G</span> Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Randy was very professional and knowledgeable and easy to work with. The gas plumbing he installed looks great. This was my first experience using Bannister and I am more than pleased. Bannister will be my first consideration for future projects."</p>
+        <div class="review-author">
+          <div class="review-avatar">J</div>
+          <div>
+            <div class="review-name">James R.</div>
+            <div class="review-source"><span class="review-google-icon">G</span> Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">"Called Bannister this morning and tech was out this afternoon with a new one. Very pleased and reasonable charges. They actually gave us two options and explained positives and negatives of both. They increased the warranty from 7 to 10 years in-house!"</p>
+        <div class="review-author">
+          <div class="review-avatar">F</div>
+          <div>
+            <div class="review-name">Felix E.</div>
+            <div class="review-source"><span class="review-google-icon">G</span> Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-summary">
+      <div class="reviews-overall-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews-overall-text">
+        <strong>4.9 out of 5</strong> based on 19,900+ reviews
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY BANNISTER ==================== -->
+<section class="why-section section-pad">
+  <div class="container">
+    <div class="section-header text-center" style="margin-bottom: 48px;">
+      <div class="section-eyebrow" style="color: var(--gold);">Why Choose Us</div>
+      <h2 class="section-title" style="color: #fff;">The Bannister Difference</h2>
+      <p class="section-subtitle centered" style="color: rgba(255,255,255,0.6);">Six reasons East Texas families trust us in their homes.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">&#128106;</div>
+        <h3>Family Owned Since 2007</h3>
+        <p>Brandon & Brandy Bannister built this company on treating every customer like a neighbor. We live here, we raise our family here, and our reputation matters to us.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128176;</div>
+        <h3>Upfront, Honest Pricing</h3>
+        <p>You'll know the cost before we start. No hidden fees, no surprise charges. Our straightforward pricing guide means no guesswork.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#9989;</div>
+        <h3>100% Satisfaction Guarantee</h3>
+        <p>Not happy? We make it right or refund your money. We also promise: if our plumbers smoke, swear, or leave a mess, the service is free.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128272;</div>
+        <h3>Background-Checked Techs</h3>
+        <p>Every technician is fully licensed, background-checked, and hired as selectively as if they were working in our own home.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128663;</div>
+        <h3>Fully Stocked Trucks</h3>
+        <p>We show up on time and ready to go. Our vehicles carry all necessary tools and equipment so we get it right the first visit.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128337;</div>
+        <h3>True 24/7 Emergency Care</h3>
+        <p>Plumbing emergencies don't wait for business hours - and neither do we. Call any time, day or night, and we'll be there.</p>
+      </div>
+    </div>
+    <div class="why-cta">
+      <a href="#schedule" class="btn btn-primary btn-lg">Schedule Your Service Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section class="services-section section-pad">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-eyebrow">Our Services</div>
+      <h2 class="section-title">Plumbing & HVAC Services in Tyler, TX</h2>
+      <p class="section-subtitle centered">One trusted local team for both plumbing and HVAC. Residential and commercial.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-img" style="background: linear-gradient(135deg, #1a1a2e, #2c3e6b); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 48px;">&#128681;</span>
+        </div>
+        <div class="service-body">
+          <h3>Plumbing Services</h3>
+          <p>From leaky faucets to clogged drains, slab leaks to whole-home repipes. No job too big or small.</p>
+          <a href="#" class="service-link">Learn More &rarr;</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-img" style="background: linear-gradient(135deg, #8B1A1A, #C0392B); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 48px;">&#128293;</span>
+        </div>
+        <div class="service-body">
+          <h3>Water Heaters</h3>
+          <p>Tank and tankless installation, repair, and replacement. Same-day service when your hot water stops.</p>
+          <a href="#" class="service-link">Learn More &rarr;</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-img" style="background: linear-gradient(135deg, #1e3a5f, #2980b9); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 48px;">&#127754;</span>
+        </div>
+        <div class="service-body">
+          <h3>Drain Cleaning</h3>
+          <p>Clogs, blockages, and sewer line issues. We clear it fast with trenchless technology when possible.</p>
+          <a href="#" class="service-link">Learn More &rarr;</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-img" style="background: linear-gradient(135deg, #0d6b3d, #27ae60); display: flex; align-items: center; justify-content: center;">
+          <span style="font-size: 48px;">&#10052;&#65039;</span>
+        </div>
+        <div class="service-body">
+          <h3>HVAC</h3>
+          <p>AC and heating repair, installation, and maintenance. Beat the East Texas heat and stay warm in winter.</p>
+          <a href="#" class="service-link">Learn More &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="services-callout">
+      <p><strong>Not sure what you need?</strong> Call us at <a href="tel:9032845031" style="color: var(--red-bright); font-weight: 700;">(903) 284-5031</a> - we'll figure it out together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SPECIAL OFFERS ==================== -->
+<section class="offers-section section-pad">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-eyebrow">Limited Time</div>
+      <h2 class="section-title">Special Offers for East Texas Homeowners</h2>
+      <p class="section-subtitle centered">Save on the plumbing and HVAC services your home needs.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-amount">$50 OFF</div>
+        <div class="offer-label">Any Plumbing Repair</div>
+        <div class="offer-desc">First-time customers. Cannot be combined with other offers. Mention this offer when scheduling.</div>
+        <a href="#schedule" class="offer-btn">Claim Offer</a>
+      </div>
+      <div class="offer-card" style="background: linear-gradient(135deg, #1a1a2e, #1e3a5f);">
+        <div class="offer-amount">$75 OFF</div>
+        <div class="offer-label">Water Heater Installation</div>
+        <div class="offer-desc">Tank or tankless. Includes free inspection of existing plumbing connections.</div>
+        <a href="#schedule" class="offer-btn" style="color: var(--navy);">Claim Offer</a>
+      </div>
+      <div class="offer-card" style="background: linear-gradient(135deg, #0d6b3d, #27ae60);">
+        <div class="offer-amount">FREE</div>
+        <div class="offer-label">AC Diagnostic with Repair</div>
+        <div class="offer-desc">Schedule an AC repair and we'll waive the diagnostic fee. Summer is coming - don't wait.</div>
+        <a href="#schedule" class="offer-btn" style="color: #0d6b3d;">Claim Offer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT / FAMILY ==================== -->
+<section class="about-section section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="about-image-placeholder">&#128106;</div>
+        <div class="about-badge">Owners: Brandon & Brandy Bannister</div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(139,26,26,0.1), rgba(26,26,46,0.1)); border-radius: var(--radius-lg);"></div>
+      </div>
+      <div class="about-text">
+        <div class="section-eyebrow">About Us</div>
+        <h2>A Family Business Built on <span style="color: var(--red-bright);">Trust</span></h2>
+        <p>Bannister Plumbing & Air has been owned and operated by Brandon and Brandy Bannister since 2007. What started as a small operation has grown into East Texas's most trusted plumbing and HVAC company - and we've done it the old-fashioned way: by treating every customer like family.</p>
+        <p>We live in this community. Our kids go to school here. When we say your satisfaction is guaranteed, we mean it personally.</p>
+        <div class="about-highlights">
+          <div class="about-highlight"><span class="check">&#10003;</span> Family Owned & Operated</div>
+          <div class="about-highlight"><span class="check">&#10003;</span> 100+ Team Members</div>
+          <div class="about-highlight"><span class="check">&#10003;</span> Tyler & Jacksonville Offices</div>
+          <div class="about-highlight"><span class="check">&#10003;</span> Residential & Commercial</div>
+          <div class="about-highlight"><span class="check">&#10003;</span> Licensed & Insured</div>
+          <div class="about-highlight"><span class="check">&#10003;</span> Caring Star Award</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICE AREA ==================== -->
+<section class="area-section section-pad">
+  <div class="container">
+    <div class="area-grid">
+      <div>
+        <div class="section-eyebrow">Service Area</div>
+        <h2 class="section-title">Proudly Serving All of East Texas</h2>
+        <p class="section-subtitle">Two locations in Tyler and Jacksonville to serve you faster. If you're in East Texas, we've got you covered.</p>
+        <div class="area-cities">
+          <span class="area-city">Tyler</span>
+          <span class="area-city">Jacksonville</span>
+          <span class="area-city">Lindale</span>
+          <span class="area-city">Bullard</span>
+          <span class="area-city">Whitehouse</span>
+          <span class="area-city">Flint</span>
+          <span class="area-city">Kilgore</span>
+          <span class="area-city">Longview</span>
+          <span class="area-city">Henderson</span>
+          <span class="area-city">Athens</span>
+          <span class="area-city">Palestine</span>
+          <span class="area-city">Nacogdoches</span>
+          <span class="area-city">Lufkin</span>
+          <span class="area-city">Canton</span>
+          <span class="area-city">Mineola</span>
+          <span class="area-city">Rusk</span>
+          <span class="area-city">Troup</span>
+          <span class="area-city">Chandler</span>
+          <span class="area-city">+ Many More</span>
+        </div>
+      </div>
+      <div class="area-map">
+        <div class="area-map-placeholder">
+          <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+            <rect width="200" height="200" rx="16" fill="#f0f0f5"/>
+            <circle cx="100" cy="85" r="8" fill="#C0392B"/>
+            <circle cx="130" cy="110" r="6" fill="#C0392B" opacity="0.6"/>
+            <path d="M40 60 Q80 40 120 55 Q160 70 180 50" stroke="#ddd" stroke-width="2" fill="none"/>
+            <path d="M30 100 Q70 80 110 95 Q150 110 190 90" stroke="#ddd" stroke-width="2" fill="none"/>
+            <path d="M40 140 Q80 120 120 135 Q160 150 180 130" stroke="#ddd" stroke-width="2" fill="none"/>
+            <text x="100" y="170" text-anchor="middle" fill="#999" font-size="12" font-family="Inter">East Texas Service Area</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="faq-section section-pad">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Common Questions</h2>
+      <p class="section-subtitle centered">Quick answers about our plumbing and HVAC services.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item active">
+        <button class="faq-question">
+          Do you provide upfront pricing before you start?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="max-height: 200px;">
+          <div class="faq-answer-inner">Yes. Our technicians explain what's going on, walk through repair options, and provide pricing before work begins. You'll never be surprised by your bill.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Do you offer 24/7 emergency service?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolutely. Plumbing and HVAC emergencies don't wait for business hours, and neither do we. Call (903) 284-5031 any time, day or night.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What does your satisfaction guarantee cover?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">If you're not 100% happy with our work, we'll make it right or refund your money. Plus, our clean-home promise means if our plumbers smoke or swear in your home, don't wear shoe covers, or leave without cleaning up, you don't pay.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          How much does a new HVAC unit cost?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">The cost depends on home size, efficiency rating, ductwork condition, and installation complexity. In East Texas, systems work harder due to heat and humidity. We provide upfront pricing and explain all options so you can choose what fits your budget.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          How often should I flush my water heater?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Water heaters should generally be flushed once per year. Regular flushing removes sediment buildup and helps extend the unit's life. If it's past its warranty period and hasn't been maintained, it may be time to consider replacement.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FINAL CTA ==================== -->
+<section class="final-cta section-pad">
+  <div class="container">
+    <div class="final-cta-content">
+      <h2>Ready to Fix It Right?</h2>
+      <p>Call Bannister Plumbing & Air. Same-day service available for East Texas homeowners.</p>
+      <div class="final-cta-buttons">
+        <a href="tel:9032845031" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call (903) 284-5031
+        </a>
+        <a href="#schedule" class="btn btn-outline btn-lg">Schedule Online</a>
+      </div>
+      <div class="final-cta-info">
+        <div class="final-cta-info-item">
+          <strong>Tyler Office:</strong> 6618 S Broadway Ave
+        </div>
+        <div class="final-cta-info-item">
+          <strong>Jacksonville Office:</strong> 4555 N Jackson
+        </div>
+        <div class="final-cta-info-item">
+          <strong>License:</strong> M-38207 &bull; TACLA23056C
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="header-logo" style="margin-bottom: 8px;">
+          <div class="header-logo-icon">B</div>
+          <div class="header-logo-text" style="color: #fff;">
+            Bannister Plumbing & Air
+            <span style="color: rgba(255,255,255,0.4);">Serving East Texas Since 2007</span>
+          </div>
+        </div>
+        <p class="footer-brand-text">Family-owned and operated plumbing and HVAC company proudly serving Tyler, Jacksonville, and all of East Texas.</p>
+        <div class="footer-licenses">
+          <strong style="color: rgba(255,255,255,0.8);">Licenses:</strong> M-38207 &bull; TACLA23056C
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#">Plumbing Repair</a></li>
+          <li><a href="#">Water Heaters</a></li>
+          <li><a href="#">Drain Cleaning</a></li>
+          <li><a href="#">AC Repair</a></li>
+          <li><a href="#">Heating</a></li>
+          <li><a href="#">New Construction</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Reviews</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Coupons</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="tel:9032845031" style="color: rgba(255,255,255,0.8); font-weight: 600;">(903) 284-5031</a></li>
+          <li><a href="#">Tyler, TX 75703</a></li>
+          <li><a href="#">Jacksonville, TX 75766</a></li>
+          <li style="margin-top: 16px;"><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Yelp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Bannister Plumbing & Air. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &bull; <a href="#">Accessibility</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MOBILE STICKY CTA ==================== -->
+<div class="mobile-cta">
+  <div class="mobile-cta-inner">
+    <a href="tel:9032845031" class="btn btn-call">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call Now
+    </a>
+    <a href="#schedule" class="btn btn-schedule">Schedule Service</a>
+  </div>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+// Header shadow on scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isActive = item.classList.contains('active');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+
+    // Open clicked if it wasn't active
+    if (!isActive) {
+      item.classList.add('active');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+</script>
+</body>
+</html>
